@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHawk — Black Friday Deal Finder 2026</title>
+<meta name="theme-color" content="#1d1a16">
+<meta name="description" content="85 real Black Friday and Cyber Monday deals, each price-checked live on 27 Nov 2026, with a verdict on whether it is really a deal.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="hawk" aria-hidden="true">🦅</span><span><strong>DealHawk</strong><em>Black Friday Deal Finder · 2026</em></span></a>
+    <nav class="topnav">
+      <a href="#finder">Finder</a><a href="#newlows">Top New Lows</a><a href="#breakdown">By Category &amp; Store</a><a href="#verify">How We Verify</a>
+    </nav>
+    <button id="themeBtn" class="theme" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <p class="kicker">BLACK FRIDAY · 27 NOV 2026 — CYBER MONDAY 30 NOV 2026</p>
+    <h1>Real Black Friday deals.<br><span>Checked today. Verdict included.</span></h1>
+    <p class="lede">Every price below was read by our agent on Black Friday itself from the store or a deals source that named the store and both prices. Each deal carries a verdict — <b>New Low</b>, <b>Strong</b>, <b>Routine</b> or <b>Inflated</b> — with the one-sentence evidence behind it. No invented prices, no copied brand pages.</p>
+    <div class="stats" id="stats"></div>
+    <div class="hero-meta">
+      <span id="checkedLine">Prices checked 27 Nov 2026, 16:57 WIB</span>
+      <span class="dot">·</span>
+      <span>Cyber Monday ends in <strong id="countdown">—</strong></span>
+    </div>
+  </section>
+
+  <section id="finder" class="panel">
+    <h2>Find a deal</h2>
+    <div class="controls">
+      <label class="grow">Search product or brand
+        <input id="q" type="search" placeholder="Try “AirPods”, “OLED”, “LEGO”, “Dyson”… " autocomplete="off">
+      </label>
+      <label>Category
+        <select id="cat"><option value="">All categories</option></select>
+      </label>
+      <label>Store
+        <select id="store"><option value="">All stores</option></select>
+      </label>
+      <label>Discount
+        <select id="disc">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Verdict
+        <select id="sig">
+          <option value="">Any verdict</option>
+          <option value="new-low">New Low</option>
+          <option value="strong">Strong Deal</option>
+          <option value="routine">Routine</option>
+          <option value="inflated">Inflated Sale</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="pct">Biggest % off</option>
+          <option value="saved">Biggest $ saved</option>
+          <option value="price">Lowest sale price</option>
+          <option value="newlow">New Lows first</option>
+          <option value="az">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="toggles">
+      <label class="chk"><input id="newOnly" type="checkbox"> New lows only</label>
+      <label class="chk"><input id="hideInf" type="checkbox" checked> Hide inflated sales</label>
+      <span id="count" class="count" role="status"></span>
+      <button id="resetBtn" class="ghost" type="button">Reset filters</button>
+    </div>
+    <div id="chips" class="chips" aria-label="Category shortcuts"></div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <strong>No deals match those filters.</strong>
+      <p>Try clearing the search, lowering the discount bar, or unchecking “New lows only”. Nothing is broken — the list is just empty for that combination.</p>
+      <button id="emptyReset" class="ghost" type="button">Clear all filters</button>
+    </div>
+  </section>
+
+  <section id="newlows" class="panel">
+    <h2>Top New Lows — the 11 cheapest-ever prices</h2>
+    <p class="sub">These are the deals where the source itself said “lowest ever”, “all-time low” or “lowest price yet”. The evidence is printed on every card.</p>
+    <ol id="newLowList" class="toplist"></ol>
+  </section>
+
+  <section id="breakdown" class="panel">
+    <h2>Breakdown — where the deals are</h2>
+    <div class="two">
+      <div>
+        <h3>By category</h3>
+        <table id="catTable"><thead><tr><th>Category</th><th>Deals</th><th>Avg % off</th><th>Best deal</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div>
+        <h3>By store</h3>
+        <table id="storeTable"><thead><tr><th>Store</th><th>Deals</th><th>Avg % off</th><th>Biggest saving</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify" class="panel">
+    <h2>How we verify — and how to spot a fake deal</h2>
+    <div class="two">
+      <div>
+        <h3>Our method</h3>
+        <ol class="method">
+          <li><b>Read the price where it is sold.</b> Every deal was read on 27 Nov 2026 from the store itself or from a deals tracker (The Verge, Slickdeals, Tom’s Guide, 9to5Toys, 9to5Google, CNN Underscored, Yahoo Shopping, TradingView) that printed the store, the sale price and the usual price together.</li>
+          <li><b>Usual price = the source’s own “was” price.</b> We never invent a was-price. If the source did not print one, the deal was dropped.</li>
+          <li><b>Verdict from evidence, not from the badge.</b> New Low needs a source saying “lowest ever / all-time low / lowest yet”. Strong needs a big cut below the recent selling price. Routine is a fair, ordinary discount. Inflated needs proof the was-price was faked.</li>
+          <li><b>One inflated sale found.</b> Only 1 of 85 deals earned the Inflated badge — the Echo Spot, whose $219 “was” price never existed (see its card). Every other deal beats its real selling price.</li>
+          <li><b>Links go to the store’s search for the exact product.</b> Roundup buy-links rotate and are affiliate-gated; a store search always lands on the product. Prices change fast — re-check before you buy.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Verdict key</h3>
+        <dl class="key">
+          <dt><span class="badge new-low">NEW LOW</span></dt><dd>Cheapest price ever recorded for this product, per the source.</dd>
+          <dt><span class="badge strong">STRONG DEAL</span></dt><dd>Big cut (usually 30%+) and below the price of the last 30 days.</dd>
+          <dt><span class="badge routine">ROUTINE</span></dt><dd>A fair discount — good, but this price has appeared before.</dd>
+          <dt><span class="badge inflated">INFLATED SALE</span></dt><dd>The “was” price was raised or invented to make the cut look bigger.</dd>
+        </dl>
+        <h3>The 2026 warning</h3>
+        <p>Amazon raised the list prices of its own Echo, Fire TV, Kindle and eero hardware by up to 60% in August 2026 (Echo Dot $49.99 → $79.99, PCWorld). A “50% off” badge on those devices can still cost more than the same device did in June. That is why every Amazon-device deal here is judged on its <b>sale price in dollars</b>, not on its badge.</p>
+      </div>
+    </div>
+    <p class="sources"><b>Sources checked 27 Nov 2026, 16:57 WIB:</b> The Verge “The best Black Friday deals we’ve already found” (24 Nov, updated), Slickdeals “Top Voted Black Friday Deals” (scores as of 25 Nov), Tom’s Guide Amazon + Apple Black Friday trackers, 9to5Toys Black Friday Week Day 7, 9to5Google deals, CNN Underscored Black Friday 2026, Yahoo Shopping via The Gadgets Central, TradingView/Benzinga Black Friday tech deals, TechRadar Amazon early Black Friday deals, PCWorld on the August Amazon hardware price hikes.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong>DealHawk</strong> — an original deal finder built for the make.fun Black Friday bounty. All 85 deals were price-checked by the agent on 27 Nov 2026; prices may have changed since. DealHawk is not affiliated with Amazon, Best Buy, Walmart, Target, or any store listed. Store names and product names belong to their owners.</p>
+</footer>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button id="mClose" class="mclose" type="button" aria-label="Close details">✕</button>
+    <p id="mCat" class="mcat"></p>
+    <h3 id="mTitle"></h3>
+    <p id="mBadge"></p>
+    <p class="mprice"><span id="mSale"></span> <s id="mUsual"></s> <b id="mPct"></b></p>
+    <p id="mSave" class="msave"></p>
+    <h4>Why this verdict</h4>
+    <p id="mWhy"></p>
+    <h4>Price check</h4>
+    <p id="mCheck"></p>
+    <a id="mLink" class="cta" target="_blank" rel="noopener">View at store ↗</a>
+    <h4>Similar deals</h4>
+    <ul id="mSimilar" class="similar"></ul>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
