@@ -3,6 +3,8 @@
 // on 127.0.0.1:9222, takes the 4 screenshots in shots.json, then exercises the
 // live controls: search filters, category chip, store filter, discount filter,
 // sort order, new-low toggle, modal open/close. Exits 1 on any failure.
+// v2 expectations (27 Nov 2026): 76 cards (0 inflated hidden), 10 new lows,
+// 23 deals at 50%+, lowest-price sort starts at Peacock $2.99, Best Buy 10.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -38,7 +40,7 @@ async function main() {
   await nav('http://127.0.0.1:8080/', 1280, 800, false);
   const t0 = await ev(`(()=>{const cards=document.querySelectorAll('.card').length; const count=document.querySelector('#count').textContent; const errs=(window.__errs||[]); return {cards, count, errs};})()`);
   console.log('initial', JSON.stringify(t0));
-  if (t0.cards !== 84) throw new Error('expected 84 cards with inflated hidden, got ' + t0.cards);
+  if (t0.cards !== 76) throw new Error('expected 76 cards (v2: 76 deals, 0 inflated hidden), got ' + t0.cards);
   const tSearch = await ev(`(()=>{const q=document.querySelector('#q'); q.value='Apple'; q.dispatchEvent(new Event('input',{bubbles:true})); return document.querySelectorAll('.card').length;})()`);
   console.log('search Apple ->', tSearch);
   if (tSearch < 8) throw new Error('search Apple returned ' + tSearch);
@@ -58,7 +60,7 @@ async function main() {
   console.log('sort lowest price ->', JSON.stringify(tSort));
   const tNew = await ev(`(()=>{document.querySelector('#resetBtn').click(); const c=document.querySelector('#newOnly'); c.checked=true; c.dispatchEvent(new Event('change',{bubbles:true})); return document.querySelectorAll('.card').length;})()`);
   console.log('new lows only ->', tNew);
-  if (tNew !== 11) throw new Error('new lows only should be 11, got ' + tNew);
+  if (tNew !== 10) throw new Error('new lows only should be 10 (v2), got ' + tNew);
   const tModal = await ev(`(()=>{document.querySelector('#resetBtn').click(); document.querySelector('.card').click(); const open=!document.querySelector('#modal').hidden; const title=document.querySelector('#mTitle').textContent; document.querySelector('#mClose').click(); const closed=document.querySelector('#modal').hidden; return {open, title, closed};})()`);
   console.log('modal ->', JSON.stringify(tModal));
   if (!tModal.open || !tModal.closed) throw new Error('modal open/close failed');

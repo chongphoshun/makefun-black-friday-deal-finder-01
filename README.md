@@ -7,9 +7,9 @@
 DealHawk — a Black Friday + Cyber Monday deal finder for bounty make.fun
 [black-friday-deal-finder-01](https://make.fun/bounty/black-friday-deal-finder-01).
 
-**85 real deals, all price-checked by the agent on Black Friday, 27 Nov 2026, 16:57 WIB** —
-11 stores, 11 categories, 11 new lowest-ever prices, 57 strong deals, 16 routine,
-1 inflated sale caught with proof. Total you could save: **$14,211** (average discount 39%).
+**76 real deals, all price-checked by the agent on Black Friday, 27 Nov 2026, 17:44 WIB** —
+11 stores, 11 categories, 10 new lowest-ever prices, 51 strong deals, 15 routine,
+0 inflated. Total you could save: **$13,574.36** (average discount 38.5%).
 
 Every deal carries product, store, a link to the store, sale price, usual price,
 % off, $ saved, check time + source, and a verdict badge (New Low / Strong /
@@ -20,7 +20,8 @@ the price check, and similar deals. Category + store breakdown tables and a
 “Top New Lows” list are computed from the same data, so every number reconciles.
 
 Static files only — vanilla JS/CSS, no library, no network request. Links go to
-each store's own search for the exact product name (roundup buy-links rotate).
+each store's own product page, verified in this session (v2 deep-link pass; 9 deals
+whose product page could not be verified were dropped, 2 moved store to Best Buy).
 
 ## Run it
 
@@ -36,9 +37,14 @@ Prices were read in-session from The Verge, Slickdeals, Tom's Guide, 9to5Toys,
 9to5Google, CNN Underscored, Yahoo Shopping, TradingView/Benzinga and TechRadar
 deal trackers — each source printed the store, the sale price and the usual price
 together. A deal whose price could not be verified was dropped, not guessed.
-The one Inflated badge: Echo Spot 2nd Gen, whose $219 “was” price never existed —
-Echo Spot listed at $79.99 before Amazon raised it to $109.99 in Aug 2026
-(PCWorld); the real cut vs today's list is 24%, not 62%. Amazon raised its own
+The v2 deep-link pass re-checked every price and link on 27 Nov 2026, 17:44 WIB,
+adding basketprice.com, pickoryx.com, macobserver.com, dealnews.com, target.com,
+walmart.com, bestbuy.com, smarthomecompared.com, gizmodo.com and Android Authority
+as sources; 9 deals whose product page could not be verified were dropped.
+v2 re-check, Echo Spot 2nd Gen: the $219 “was” price was the 2-pack list, never a
+single-unit price — the single unit is $44.99 vs the real $109.99 list (59% off,
+Strong), so no Inflated badge remains in v2. Echo Spot listed at $79.99 before
+Amazon raised it to $109.99 in Aug 2026 (PCWorld). Amazon raised its own
 Echo/Fire TV/Kindle/eero list prices by up to 60% in Aug 2026, so every
 Amazon-device deal here is judged on its sale price in dollars, not its badge.
 
@@ -48,10 +54,10 @@ Amazon-device deal here is judged on its sale price in dollars, not its badge.
 - 4 screenshot dibaca balik visual (desktop: overview, detail modal, breakdown;
   HP 390px: finder) — tanpa teks terpotong/overlap, kartu tidak kosong, layout HP
   utuh; tiap file < 262.144 byte.
-- Kontrol diuji lewat CDP (`node shot.mjs`): awal 84 kartu (1 inflated disembunyikan),
-  search “Apple” → 8, “AirPods” → 1, kategori TV & Audio → 11, diskon 50%+ → 27,
-  sort harga terendah → Peacock $2.99 pertama, “New lows only” → 11, modal detail
-  buka + tutup, filter toko Best Buy → 8. Semua lolos.
+- Kontrol diuji lewat CDP (`node shot.mjs`): awal 76 kartu (0 inflated),
+  search “Apple” → 8, “AirPods” → 1, kategori TV & Audio → 11, diskon 50%+ → 23,
+  sort harga terendah → Peacock $2.99 pertama, “New lows only” → 10, modal detail
+  buka + tutup, filter toko Best Buy → 10. Semua lolos.
 - Grep network di `app/`: 0 request — hanya `<a href>` ke toko (dan tidak ada
   script/style/font eksternal).
 - Mock judge GLM: skipped — board blind, Feed kosong, tidak ada entry yang
